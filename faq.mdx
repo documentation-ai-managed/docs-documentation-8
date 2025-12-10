@@ -1,0 +1,157 @@
+---
+title: Frequently Asked Questions
+description: Common questions and answers to help troubleshoot and understand common usage scenarios.
+---
+
+## Overview
+
+You encounter common issues with account management, content migration, and performance optimization in 晓玲 林 Documentation. This page provides direct answers and step-by-step guidance. Use the tabs below to navigate topics quickly.
+
+<Callout kind="info">
+  Check your browser console for errors before troubleshooting. Most issues resolve with cache clearance or permission checks.
+</Callout>
+
+<Tabs>
+  <Tab title="Account Management" icon="users">
+
+## Resetting Your Password
+
+Lost access? Follow these steps to regain entry.
+
+<Steps>
+  <Step title="Request Reset" icon="mail">
+    Visit the login page and click `Forgot Password?`. Enter your registered email address.
+  </Step>
+  <Step title="Check Email" icon="inbox">
+    Open your inbox (including spam). Click the secure reset link sent within 5 minutes.
+  </Step>
+  <Step title="Set New Password" icon="lock">
+    Enter a strong password (at least 12 characters, mix of letters, numbers, symbols). Confirm and save.
+  </Step>
+</Steps>
+
+## Changing Email Address
+
+Update your primary email for notifications.
+
+<ExpandableGroup>
+  <Expandable title="Via Dashboard" default-open="true">
+    Navigate to **Account > Profile**. Enter the new email, verify with the code sent to it, and save changes.
+  </Expandable>
+  <Expandable title="Contact Support">
+    Email `support@xiaolinglin-docs.com` with your user ID and new email. Expect response in 24 hours.
+  </Expandable>
+</ExpandableGroup>
+
+  </Tab>
+
+  <Tab title="Content Migration" icon="upload">
+
+## Importing Markdown Files
+
+Migrate existing docs seamlessly.
+
+<CodeGroup tabs="CLI,API">
+  ```bash
+  # Install CLI tool
+  npm install -g xiaolinglin-docs-cli
+
+  # Migrate directory
+  xld migrate ./docs-folder --project-id=proj_123abc --api-key=YOUR_API_KEY
+  ```
+  ```javascript
+  const XLDDocs = require('xiaolinglin-docs-sdk');
+
+  const client = new XLDDocs({ apiKey: 'YOUR_API_KEY' });
+  await client.migrateContent({
+    projectId: 'proj_123abc',
+    files: ['./doc1.md', './doc2.md']
+  });
+  ```
+</CodeGroup>
+
+<Callout kind="warning" showIcon>
+  Backup your content before migration. Large files (`>10MB`) require chunked uploads.
+</Callout>
+
+## Exporting to GitHub
+
+Sync your docs repo.
+
+1. Go to **Project Settings > Integrations**.
+2. Connect GitHub account.
+3. Select repo and branch. Push live on save.
+
+  </Tab>
+
+  <Tab title="Performance Optimization" icon="zap">
+
+## Optimizing Images
+
+Reduce load times by compressing assets.
+
+````jsx
+<Columns cols={2}>
+  <Card title="Before Optimization" icon="alert-triangle">
+    Average page load: `<5s`
+  </Card>
+  <Card title="After Optimization" icon="check-circle">
+    Average page load: `<1s` (80% improvement)
+  </Card>
+</Columns>
+````
+
+Use these tools:
+
+| Tool       | Use Case                  | Command Example                  |
+|------------|---------------------------|----------------------------------|
+| ImageOptim | Batch compression (macOS) | `imageoptim *.png *.jpg`        |
+| TinyPNG    | Web-optimized PNG/JPG     | API integration via script       |
+| Squoosh    | Browser-based             | Drag and drop interface          |
+
+## Caching Headers
+
+Set proper headers for static assets.
+
+<CodeGroup tabs="Nginx,Apache">
+  ```nginx
+  location ~* \.(jpg|jpeg|png|gif|ico|css|js)$ {
+    expires 1y;
+    add_header Cache-Control "public, immutable";
+  }
+  ```
+  ```apache
+  <FilesMatch "\.(jpg|jpeg|png|gif|ico|css|js)$">
+    Header set Cache-Control "public, immutable, max-age=31536000"
+  </FilesMatch>
+  ```
+</CodeGroup>
+
+## Common Performance Metrics
+
+| Metric             | Target          | Tool             |
+|--------------------|-----------------|------------------|
+| Largest Contentful Paint | `<2.5s`       | Lighthouse       |
+| First Input Delay  | `<100ms`       | Web Vitals       |
+| Cumulative Layout Shift | `<0.1`      | PageSpeed Insights |
+
+  </Tab>
+</Tabs>
+
+## Next Steps
+
+<Columns cols={3}>
+  <Card title="Contact Support" icon="help-circle" href="mailto:support@xiaolinglin-docs.com">
+    Stuck? Reach out with details.
+  </Card>
+  <Card title="Status Page" icon="activity" href="/status">
+    Check for outages.
+  </Card>
+  <Card title="Community Forum" icon="message-circle" href="/forum">
+    Ask and answer questions.
+  </Card>
+</Columns>
+
+<Expandable title="Advanced Troubleshooting">
+  Enable debug mode in **Settings > Advanced**. Review logs for `{error_code}` details. Share with support if unresolved.
+</Expandable>

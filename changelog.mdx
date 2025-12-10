@@ -1,0 +1,126 @@
+---
+title: Changelog
+description: Track updates and improvements to the 晓玲 林 Documentation platform over time.
+---
+
+## Overview
+
+You track all changes to the 晓玲 林 Documentation platform here. This changelog highlights new features, improvements, and bug fixes across recent releases. Review updates to understand enhancements that help you build better documentation sites.
+
+<Callout kind="info">
+  Subscribe to our RSS feed or GitHub notifications to receive changelog updates automatically.
+</Callout>
+
+<Columns cols={3}>
+  <Card title="Latest: v2.1.0" icon="zap" href="#v210">
+    Enhanced MDX components and performance boosts.
+  </Card>
+  <Card title="v2.0.0" icon="rocket" href="#v200">
+    Major architecture overhaul with new API support.
+  </Card>
+  <Card title="v1.5.0" icon="package" href="#v150">
+    Multi-language documentation improvements.
+  </Card>
+</Columns>
+
+## Staying Updated
+
+Follow these steps to check for and apply updates to your 晓玲 林 Documentation instance.
+
+<Steps>
+  <Step title="Check Version" icon="check-circle">
+    Run `npx @xiaoling-lin/docs version` in your project root to view your current version.
+  </Step>
+  <Step title="Update Package" icon="download">
+    <CodeGroup tabs="npm,yarn">
+      ```bash
+      npm install @xiaoling-lin/docs@latest
+      ```
+      ```bash
+      yarn add @xiaoling-lin/docs@latest
+      ```
+    </CodeGroup>
+  </Step>
+  <Step title="Review Changes" icon="book-open">
+    Scan this changelog for breaking changes and migration steps.
+  </Step>
+  <Step title="Restart Server" icon="refresh-cw">
+    Run `npm run dev` to apply changes and test your site.
+  </Step>
+</Steps>
+
+## v2.1.0 (2024-10-15)
+
+<Update label="2024-10-15" description="v2.1.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Added `<Tabs>` component support for platform-specific instructions with icon integration.
+- Introduced `<Columns>` layout for responsive card grids in documentation pages.
+- Enhanced Mermaid diagram rendering with safer parsing rules.
+
+## Improvements
+
+- Optimized MDX parsing speed by `>30%` for large documentation sites.
+- Improved accessibility with better alt text handling in `<Image>` components.
+
+## Bug Fixes
+
+- Fixed nested code block rendering issues with 4-backtick fences.
+- Resolved attribute parsing errors for kebab-case props like `show-lines`.
+
+</Update>
+
+## v2.0.0 (2024-09-20)
+
+<Update label="2024-09-20" description="v2.0.0" tags={["breaking", "feature"]}>
+
+## New Features
+
+- Launched `<Update>` component for structured changelog entries.
+- Added `<ParamField>` and `<ResponseField>` for API documentation sidebars.
+- Integrated Lucide icons across all components with auto-completion.
+
+## Breaking Changes
+
+- Updated JSX attribute rules: require double quotes for all strings.
+- Removed legacy `<Mermaid>` component; use code blocks only.
+
+## Improvements
+
+- Better error messages for common parsing failures like unescaped `{` characters.
+
+</Update>
+
+## v1.5.0 (2024-08-10)
+
+<Update label="2024-08-10" description="v1.5.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Introduced `<Steps>` and `<CodeGroup>` for tutorial workflows.
+- Added `<Callout>` with kinds: `info`, `tip`, `success`, `alert`, `danger`.
+
+## Improvements
+
+- Enhanced frontmatter validation to prevent blank line parsing errors.
+- Added automatic escaping for special characters like `<`, `>`, `{`, `}` in prose.
+
+## Bug Fixes
+
+- Fixed heading hierarchy enforcement starting from H2 only.
+
+</Update>
+
+<Tabs>
+  <Tab title="By Tag" icon="tag">
+    Filter updates by tags like `feature`, `bugfix`, or `breaking` using the platform search.
+  </Tab>
+  <Tab title="Full History" icon="clock">
+    View complete release history on GitHub releases page.
+  </Tab>
+</Tabs>
+
+<Expandable title="Migration Guide" default-open="false">
+  When upgrading across major versions, review breaking changes in each `<Update>` entry. Test your MDX pages for parsing errors after updates.
+</Expandable>

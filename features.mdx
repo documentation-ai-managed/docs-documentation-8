@@ -1,0 +1,142 @@
+---
+title: Core Features
+description: Explore the essential features that enable effective documentation management and organization.
+---
+
+## Overview
+
+晓玲 林 Documentation provides powerful tools to manage your project docs efficiently. You organize content into hierarchical pages, collaborate seamlessly with teams, and leverage search alongside versioning to maintain accuracy over time. These core features ensure your documentation stays current and accessible.
+
+<Columns cols={3}>
+  <Card title="Page Hierarchy" icon="layout" href="#page-organization">
+    Structure docs with nested pages and intuitive navigation.
+  </Card>
+  <Card title="Collaboration" icon="users" href="#collaboration">
+    Edit together in real-time with comments and permissions.
+  </Card>
+  <Card title="Search & Versioning" icon="search" href="#search-versioning">
+    Find content instantly and track changes across versions.
+  </Card>
+</Columns>
+
+## Page Organization and Hierarchy
+
+You build a clear structure using nested pages, sidebars, and custom navigation. Define hierarchies in your `sidebar.json` file to create logical groupings.
+
+<Steps>
+  <Step title="Configure Sidebar" icon="settings">
+    Edit the sidebar configuration.
+
+    <CodeGroup tabs="JSON,YAML">
+      ```json
+      {
+        "docs": [
+          {
+            "type": "category",
+            "label": "Getting Started",
+            "items": ["/quickstart", "/installation"]
+          },
+          {
+            "type": "category",
+            "label": "API Reference",
+            "items": ["/endpoints/users", "/endpoints/posts"]
+          }
+        ]
+      }
+      ```
+      ```yaml
+      docs:
+        - type: category
+          label: Getting Started
+          items:
+            - /quickstart
+            - /installation
+        - type: category
+          label: API Reference
+          items:
+            - /endpoints/users
+            - /endpoints/posts
+      ```
+    </CodeGroup>
+  </Step>
+  <Step title="Nest Pages" icon="folder">
+    Create subfolders matching your sidebar structure for automatic hierarchy.
+  </Step>
+  <Step title="Preview Navigation" icon="eye">
+    Use the live preview to verify your page tree renders correctly.
+  </Step>
+</Steps>
+
+```mermaid
+graph TD
+    A[Root] --> B[Getting Started]
+    A --> C[API Reference]
+    B --> D[Quickstart]
+    B --> E[Installation]
+    C --> F[Users Endpoint]
+    C --> G[Posts Endpoint]
+```
+
+<Callout kind="tip">
+  Use categories in your sidebar for collapsible sections that improve navigation on large docs sites.
+</Callout>
+
+## Collaboration Tools
+
+Invite team members and collaborate without conflicts. You assign roles like Editor or Viewer, add inline comments, and enable real-time cursors.
+
+<Tabs>
+  <Tab title="Real-time Editing" icon="edit-3">
+    Multiple users edit simultaneously. Changes sync instantly across browsers.
+
+    ```javascript
+    // Example: Integrate real-time updates via WebSocket
+    const socket = new WebSocket('wss://docs.xiaolinglin.com/ws');
+    socket.onmessage = (event) => {
+      const update = JSON.parse(event.data);
+      applyDelta(update.delta);
+    };
+    ```
+  </Tab>
+  <Tab title="Comments & Reviews" icon="message-circle">
+    Threaded discussions on specific sections.
+
+    | Feature       | Description                          |
+    |---------------|--------------------------------------|
+    | Inline Comments | Highlight text and @mention users   |
+    | Review Mode   | Track changes like Google Docs       |
+    | Notifications | Email alerts for mentions            |
+  </Tab>
+  <Tab title="Permissions" icon="shield">
+    Granular access control per page or section.
+  </Tab>
+</Tabs>
+
+## Search and Versioning Capabilities
+
+Search indexes all content for instant results with fuzzy matching. Versioning lets you tag releases and rollback changes.
+
+<ExpandableGroup>
+  <Expandable title="Advanced Search Filters" default-open="false">
+    Filter by tags, date, or author.
+
+    ```javascript
+    // Search API example
+    fetch('/api/search?q=authentication&tags=security&after=2024-01-01')
+      .then(res => res.json())
+      .then(results => displayResults(results.hits));
+    ```
+  </Expandable>
+</ExpandableGroup>
+
+Track history with git-based versioning.
+
+| Version | Date       | Changes                     |
+|---------|------------|-----------------------------|
+| v2.1.0 | 2024-10-15 | Added search filters        |
+| v2.0.0 | 2024-09-01 | Real-time collaboration     |
+| v1.0.0 | 2024-06-10 | Initial hierarchy support   |
+
+<Callout kind="info">
+  Enable versioning in your repo settings to access full change history and diffs.
+</Callout>

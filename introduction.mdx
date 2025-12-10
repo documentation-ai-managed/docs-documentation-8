@@ -1,0 +1,109 @@
+---
+title: Welcome to 晓玲 林 Documentation
+description: An overview of the 晓玲 林 Documentation platform, designed to help you organize and manage project documentation efficiently.
+---
+
+## Overview
+
+晓玲 林 Documentation provides a centralized space to create, organize, and publish your project documentation. You build knowledge bases with MDX-powered pages that support interactive components, code examples, and diagrams. The platform handles versioning, search, and collaboration, so you focus on content rather than setup.
+
+<Columns cols={3}>
+  <Card title="MDX Support" icon="code" href="/docs/mdx-guide">
+    Write rich docs with components like `<Callout>` and `<Steps>`.
+  </Card>
+  <Card title="Version Control" icon="git-branch" href="/docs/versioning">
+    Track changes and roll back with Git integration.
+  </Card>
+  <Card title="Search & Navigation" icon="search" href="/docs/search">
+    Full-text search across all your docs.
+  </Card>
+</Columns>
+
+## Key Benefits
+
+You gain efficiency through intuitive editing, real-time previews, and seamless sharing. Teams collaborate without conflicts, and readers access polished, interactive guides.
+
+<Callout kind="tip">
+  Start small: Create your first page in under 2 minutes using the quick-start template.
+</Callout>
+
+| Benefit | Description |
+|---------|-------------|
+| Fast Setup | Deploy your docs site in minutes with one-click hosting. |
+| Customizable | Theme with your brand color like `#3B82F6`. |
+| Scalable | Handles thousands of pages without performance issues. |
+| Collaborative | Multiple editors with real-time sync. |
+
+## Getting Oriented
+
+Follow these steps to navigate the interface.
+
+<Steps>
+  <Step title="Access Dashboard" icon="layout">
+    Log in to view your projects, recent pages, and search bar.
+  </Step>
+  <Step title="Create Page" icon="plus">
+    Click **New Page** and select a template.
+  </Step>
+  <Step title="Edit & Preview" icon="edit-3">
+    Use the split-view editor. Preview changes live.
+  </Step>
+  <Step title="Publish" icon="upload-cloud">
+    Save and deploy. Share the live URL instantly.
+  </Step>
+</Steps>
+
+<Tabs>
+  <Tab title="Editor View" icon="edit">
+    Write MDX directly. Insert components via autocomplete.
+
+    ```mdx
+    <Callout kind="info">
+      This is an info callout.
+    </Callout>
+    ```
+  </Tab>
+  <Tab title="Preview View" icon="eye">
+    See rendered output with interactive elements.
+
+    <Expandable title="Advanced Settings">
+      Toggle dark mode or custom CSS here.
+    </Expandable>
+  </Tab>
+  <Tab title="File Tree" icon="file-tree">
+    Organize pages in folders. Drag to reorder.
+  </Tab>
+</Tabs>
+
+## Integrate with Your Workflow
+
+Embed docs or fetch via API for custom apps.
+
+<CodeGroup tabs="JavaScript,Python">
+  ```javascript
+  // Fetch latest docs
+  const response = await fetch('https://docs.xiaolinglin.com/api/pages');
+  const pages = await response.json();
+  console.log(pages);
+  ```
+  ```python
+  # Fetch latest docs
+  import requests
+  response = requests.get('https://docs.xiaolinglin.com/api/pages')
+  pages = response.json()
+  print(pages)
+  ```
+</CodeGroup>
+
+```mermaid
+graph TD
+    A[Start Project] --> B[Create Page]
+    B --> C[Add Components]
+    C --> D[Preview & Edit]
+    D --> E[Publish]
+    E --> F[Share Docs]
+```
+
+<Callout kind="success">
+  Ready? Create your first document now and explore these features hands-on.
+</Callout>

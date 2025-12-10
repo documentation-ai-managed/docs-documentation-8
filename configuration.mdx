@@ -1,0 +1,122 @@
+---
+title: Customization and Configuration
+description: Learn how to tailor your documentation space to fit your project's needs, including branding and settings.
+---
+
+## Overview
+
+Customize your 晓玲 林 Documentation space to match your brand and control access. Apply your brand color `{` `#3B82F6` `}` for a cohesive look, manage permissions for team collaboration, and export or import content for backups or migrations. Start with the quick links below to jump to key sections.
+
+<Columns cols={3}>
+  <Card title="Brand Colors" icon="palette" href="#brand-colors">
+    Set primary, secondary, and accent colors.
+  </Card>
+  <Card title="Permissions" icon="users" href="#permissions">
+    Control who edits and views your docs.
+  </Card>
+  <Card title="Export/Import" icon="upload" href="#export-import">
+    Backup or transfer your documentation.
+  </Card>
+</Columns>
+
+<Callout kind="tip">
+  Save changes after each configuration step to see updates live in your documentation space.
+</Callout>
+
+## Applying Brand Colors and Themes
+
+Tailor the visual identity of your documentation by updating theme settings. Use your brand color `#3B82F6` as the primary hue for buttons, links, and highlights.
+
+<Steps>
+  <Step title="Access Settings" icon="settings">
+    Navigate to **Account > Themes** in the sidebar.
+  </Step>
+  <Step title="Update Colors" icon="palette">
+    Enter your hex codes in the color picker.
+  </Step>
+  <Step title="Preview and Save" icon="eye">
+    Preview the theme, then click **Apply Changes**.
+  </Step>
+</Steps>
+
+Configure advanced themes via the `config.json` file. Update the `theme` object with your settings.
+
+<CodeGroup tabs="JSON,YAML">
+```json
+{
+  "theme": {
+    "primary": "#3B82F6",
+    "secondary": "#1E40AF",
+    "accent": "#60A5FA",
+    "mode": "light"
+  }
+}
+```
+
+```yaml
+theme:
+  primary: "#3B82F6"
+  secondary: "#1E40AF"
+  accent: "#60A5FA"
+  mode: light
+```
+</CodeGroup>
+
+## Managing User Permissions
+
+Define roles to secure your documentation. Assign permissions based on team needs, such as read-only for viewers or full edit for admins.
+
+| Role     | View Pages | Edit Content | Manage Users | Delete Pages |
+|----------|------------|--------------|--------------|--------------|
+| Viewer   | ✅         | ❌           | ❌           | ❌           |
+| Editor   | ✅         | ✅           | ❌           | ❌           |
+| Admin    | ✅         | ✅           | ✅           | ✅           |
+
+<Tabs>
+  <Tab title="Web Dashboard" icon="monitor">
+    Go to **Team > Members**, select a user, and assign a role from the dropdown.
+  </Tab>
+  <Tab title="API Configuration" icon="code">
+    Use the permissions endpoint to update roles programmatically.
+
+    ```javascript
+    await fetch('/api/permissions/users/123', {
+      method: 'PATCH',
+      body: JSON.stringify({ role: 'editor' })
+    });
+    ```
+  </Tab>
+</Tabs>
+
+<Expandable title="Advanced Permission Rules" default-open="false">
+  For granular control, define custom rules in your project settings:
+
+  ```json
+  {
+    "permissions": {
+      "pages": ["read", "write"],
+      "users": ["invite"]
+    }
+  }
+  ```
+</Expandable>
+
+## Exporting and Importing Content
+
+Backup your documentation or migrate to another space using export/import features.
+
+<Steps>
+  <Step title="Export Content" icon="download">
+    Select **Tools > Export**, choose format (MDX or ZIP), and download.
+  </Step>
+  <Step title="Import Content" icon="upload">
+    In the target space, go to **Tools > Import**, upload your file, and review mappings.
+  </Step>
+  <Step title="Verify" icon="check-circle">
+    Check pages for integrity and update links if needed.
+  </Step>
+</Steps>
+
+<Callout kind="alert">
+  Exports include all pages, assets, and configs. Test imports in a staging space first.
+</Callout>

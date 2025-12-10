@@ -1,0 +1,126 @@
+---
+title: Quickstart Guide
+description: Get started quickly by setting up your first documentation space and creating your initial pages.
+---
+
+## Get Started in Minutes
+
+Welcome to 晓玲 林 Documentation. You organize all your project docs in customizable spaces. Follow these steps to create your first space, add pages, and start editing. The process takes under 5 minutes.
+
+<Columns cols={3}>
+  <Card title="Create Space" icon="plus" href="#create-space">
+    Set up a new documentation area for your project.
+  </Card>
+  <Card title="Add Pages" icon="file-text" href="#add-pages">
+    Build your first MDX page with frontmatter and components.
+  </Card>
+  <Card title="Navigate & Edit" icon="settings" href="#navigate-edit">
+    Master basic navigation and real-time editing tools.
+  </Card>
+</Columns>
+
+## Create Your First Documentation Space
+
+You start by creating a dedicated space for your docs. This acts as a container for pages, navigation, and settings.
+
+<Steps>
+  <Step title="Sign In" icon="log-in">
+    Visit the 晓玲 林 Documentation dashboard and sign in with your account.
+  </Step>
+  <Step title="New Space" icon="plus-circle">
+    Click the `New Space` button. Enter a name like `My Project Docs` and select brand color `#3B82F6`.
+  </Step>
+  <Step title="Configure Basics" icon="settings">
+    Set visibility to `Public` or `Private`. Save to generate your space URL.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Use descriptive names for spaces, like `API Reference` or `User Guide`, to keep navigation clear.
+</Callout>
+
+## Add Your First Page
+
+Once your space exists, create pages using MDX. Every page requires YAML frontmatter for title and description.
+
+<Steps>
+  <Step title="New Page" icon="file-plus">
+    In your space, select `New Page` and name it `quickstart.mdx`.
+  </Step>
+  <Step title="Add Frontmatter" icon="code">
+    Insert the required YAML at the top. Here's an example:
+  </Step>
+  <Step title="Preview & Publish" icon="eye">
+    Switch to preview mode, then click `Publish` to make it live.
+  </Step>
+</Steps>
+
+<CodeGroup tabs="MDX,YAML">
+  ```mdx
+  ---
+  title: Quickstart Guide
+  description: Get started quickly.
+  ---
+  ## Hello World
+
+  Your content starts here.
+  ```
+  ```yaml
+  title: Quickstart Guide
+  description: Get started quickly.
+  ```
+</CodeGroup>
+
+## Basic Navigation and Editing
+
+You navigate spaces via the sidebar. Editing supports live preview with syntax highlighting.
+
+<Tabs>
+  <Tab title="Desktop" icon="monitor">
+    Use the full editor with drag-and-drop components. Access via `Cmd + K` for quick search.
+
+    ```bash
+    # Example: Open command palette
+    Cmd + K  # Search pages or commands
+    ```
+  </Tab>
+  <Tab title="Mobile" icon="smartphone">
+    Tap the menu icon for navigation. Edit in simplified mode with auto-save.
+  </Tab>
+</Tabs>
+
+<Expandable title="Advanced Editing Tips" default-open="false">
+
+  Customize themes by editing `theme.config.js`:
+
+  ```javascript
+  export default {
+    color: '#3B82F6',
+    logo: '/logo.png'
+  };
+  ```
+
+  Use components like `<Callout>` for notes.
+
+</Expandable>
+
+## Next Steps
+
+Explore more features to enhance your docs.
+
+<Columns cols={2}>
+  <Card title="API Reference" icon="api" href="/docs/api">
+    Document your endpoints with `<Request>` and `<Response>`.
+  </Card>
+  <Card title="Customization" icon="palette" href="/docs/customize">
+    Apply brand colors and custom domains.
+  </Card>
+</Columns>
+
+```mermaid
+graph TD
+    A[Create Space] --> B[Add Page]
+    B --> C[Edit & Preview]
+    C --> D[Publish]
+    D --> E[Share Docs]
+```
